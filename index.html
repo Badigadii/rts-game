@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D RTS — Продвинутая Стратегия</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Основной canvas для Three.js -->
+  <canvas id="game"></canvas>
+  
+  <!-- Canvas для тумана войны -->
+  <canvas id="fog"></canvas>
+  
+  <!-- UI слой -->
+  <div id="ui">
+    <!-- Верхняя панель ресурсов -->
+    <div id="top" class="panel">
+      <div class="stat"><span class="stat-icon">🪙</span><span class="stat-value" id="gold">250</span></div>
+      <div class="stat"><span class="stat-icon">⚡</span><span class="stat-value" id="energy">0/10</span></div>
+      <div class="stat"><span class="stat-icon">❤️</span><span class="stat-value" id="lives">10</span></div>
+      <div class="stat"><span class="stat-icon">🌊</span><span class="stat-value" id="wave">1</span></div>
+      <div class="stat"><span class="stat-icon">⭐</span><span class="stat-value" id="heroLevel">1</span></div>
+      <button id="startWave">▶️ Начать волну</button>
+      <button id="restart">🔄 Рестарт</button>
+    </div>
+    
+    <!-- Панель строительства -->
+    <div id="buildPanel" class="panel">
+      <h3>🔨 Строительство</h3>
+      <div class="build-grid" id="buildButtons"></div>
+    </div>
+    
+    <!-- Панель действий выделенных юнитов/зданий -->
+    <div id="actions" class="panel">
+      <h3 id="actionTitle"></h3>
+      <div id="actionButtons" class="action-grid"></div>
+    </div>
+    
+    <!-- Панель героя -->
+    <div id="heroPanel" class="panel">
+      <h3>🦸 Герой</h3>
+      <div class="hero-stat"><span class="hero-stat-label">Уровень</span><span class="hero-stat-value" id="heroLvl">1</span></div>
+      <div class="hero-stat"><span class="hero-stat-label">Опыт</span><span class="hero-stat-value" id="heroXP">0/100</span></div>
+      <div class="hero-bar"><div class="hero-bar-fill hero-xp-bar" id="heroXPBar" style="width:0%"></div></div>
+      <div class="hero-stat"><span class="hero-stat-label">Здоровье</span><span class="hero-stat-value" id="heroHP">180/180</span></div>
+      <div class="hero-bar"><div class="hero-bar-fill hero-hp-bar" id="heroHPBar" style="width:100%"></div></div>
+      <div class="hero-stat"><span class="hero-stat-label">Мана</span><span class="hero-stat-value" id="heroMP">50/50</span></div>
+      <div class="hero-bar"><div class="hero-bar-fill hero-mp-bar" id="heroMPBar" style="width:100%"></div></div>
+      <div class="hero-stat"><span class="hero-stat-label">Сила</span><span class="hero-stat-value" id="heroStr">10</span></div>
+      <div class="hero-stat"><span class="hero-stat-label">Ловкость</span><span class="hero-stat-value" id="heroAgi">8</span></div>
+      <div class="hero-stat"><span class="hero-stat-label">Интеллект</span><span class="hero-stat-value" id="heroInt">6</span></div>
+      <div class="skill-bar">
+        <div class="skill-slot" id="skill1" title="Удар молнии (Q)">⚡</div>
+        <div class="skill-slot" id="skill2" title="Исцеление (W)">💚</div>
+        <div class="skill-slot" id="skill3" title="Берсерк (E)">🔥</div>
+        <div class="skill-slot" id="skill4" title="Апокалипсис (R)">💀</div>
+      </div>
+    </div>
+    
+    <!-- Панель помощи -->
+    <div id="help" class="panel">
+      <h4>🎮 Управление</h4>
+      <ul>
+        <li>ЛКМ — выбрать / построить</li>
+        <li>Drag ЛКМ — рамка выделения</li>
+        <li>ПКМ — двигать / атаковать</li>
+        <li>Shift+ЛКМ — добавить к выделению</li>
+        <li>Колёсико — масштаб</li>
+        <li>Средняя кнопка — вращение камеры</li>
+        <li>Esc — отмена</li>
+        <li>Q/W/E/R — скиллы героя</li>
+      </ul>
+    </div>
+    
+    <!-- Миникарта -->
+    <canvas id="minimap" width="200" height="200"></canvas>
+    
+    <!-- Превью стены -->
+    <div id="wallPreview" class="panel"></div>
+    
+    <!-- Рамка выделения -->
+    <div id="selbox"></div>
+    
+    <!-- Сообщения -->
+    <div id="msg" class="panel"></div>
+    
+    <!-- Экран окончания игры -->
+    <div id="gameover">
+      <div class="panel">
+        <h2 id="goTitle"></h2>
+        <p id="goText"></p>
+        <button onclick="location.reload()">🔄 Начать заново</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  
+  <!-- Модули игры (загружаются в правильном порядке) -->
+  <script src="config.js"></script>
+  <script src="utils.js"></script>
+  <script src="graphics.js"></script>
+  <script src="hero.js"></script>
+  <script src="buildings.js"></script>
+  <script src="units.js"></script>
+  <script src="combat.js"></script>
+  <script src="input.js"></script>
+  <script src="ui.js"></script>
+  <script src="fog.js"></script>
+  <script src="minimap.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

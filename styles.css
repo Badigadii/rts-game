@@ -1,0 +1,547 @@
+/* === БАЗОВЫЕ СТИЛИ === */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+html, body {
+  width: 100%; 
+  height: 100%; 
+  overflow: hidden;
+  background: #0a0e1a;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #fff; 
+  user-select: none;
+}
+
+/* === CANVAS === */
+canvas#game { 
+  position: absolute; 
+  inset: 0; 
+  z-index: 0; 
+}
+
+#fog { 
+  position: absolute; 
+  inset: 0; 
+  z-index: 1; 
+  pointer-events: none; 
+}
+
+/* === UI СЛОЙ === */
+#ui { 
+  position: absolute; 
+  inset: 0; 
+  z-index: 10; 
+  pointer-events: none; 
+}
+
+/* === ПАНЕЛИ === */
+.panel {
+  pointer-events: auto;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.92));
+  border: 1px solid rgba(100, 150, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+}
+
+/* === ВЕРХНЯЯ ПАНЕЛЬ === */
+#top {
+  position: absolute; 
+  top: 16px; 
+  left: 50%; 
+  transform: translateX(-50%);
+  display: flex; 
+  gap: 16px; 
+  align-items: center;
+  padding: 12px 20px; 
+  flex-wrap: wrap; 
+  justify-content: center; 
+  max-width: 95vw;
+}
+
+.stat {
+  display: flex; 
+  align-items: center; 
+  gap: 8px;
+  font-weight: 700; 
+  font-size: 15px;
+  padding: 6px 14px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.2s;
+}
+
+.stat:hover { 
+  background: rgba(0, 0, 0, 0.4); 
+}
+
+.stat-icon { 
+  font-size: 18px; 
+}
+
+.stat-value { 
+  color: #60a5fa; 
+  font-weight: 800; 
+}
+
+/* === КНОПКИ === */
+button {
+  pointer-events: auto;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #fff; 
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px; 
+  padding: 10px 16px;
+  cursor: pointer; 
+  font-weight: 700; 
+  font-size: 14px;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+}
+
+button:active:not(:disabled) { 
+  transform: translateY(1px); 
+}
+
+button:disabled { 
+  opacity: 0.4; 
+  cursor: not-allowed; 
+  filter: grayscale(0.5); 
+}
+
+/* === ПАНЕЛЬ СТРОИТЕЛЬСТВА === */
+#buildPanel {
+  position: absolute; 
+  right: 16px; 
+  bottom: 16px;
+  width: 320px; 
+  padding: 16px; 
+  display: none;
+  animation: slideIn 0.3s ease-out;
+}
+
+#buildPanel h3 {
+  margin: 0 0 12px; 
+  font-size: 18px;
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+  color: #fbbf24;
+}
+
+.build-grid { 
+  display: grid; 
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 10px; 
+}
+
+.build-btn {
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  gap: 6px;
+  padding: 12px;
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.8));
+  border: 2px solid rgba(100, 150, 255, 0.15);
+  border-radius: 12px; 
+  cursor: pointer; 
+  transition: all 0.2s;
+  position: relative; 
+  overflow: hidden;
+}
+
+.build-btn:hover {
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
+}
+
+.build-btn:disabled { 
+  opacity: 0.5; 
+  cursor: not-allowed; 
+}
+
+.build-icon { 
+  font-size: 32px; 
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3)); 
+}
+
+.build-name { 
+  font-size: 13px; 
+  font-weight: 700; 
+  color: #e2e8f0; 
+}
+
+.build-cost { 
+  font-size: 11px; 
+  color: #94a3b8; 
+  display: flex; 
+  align-items: center; 
+  gap: 4px; 
+}
+
+/* === ПАНЕЛЬ ДЕЙСТВИЙ === */
+#actions {
+  position: absolute; 
+  right: 16px; 
+  top: 80px;
+  width: 320px; 
+  padding: 16px; 
+  display: none;
+  max-height: calc(100vh - 200px); 
+  overflow-y: auto;
+  animation: slideIn 0.3s ease-out;
+}
+
+#actions h3 {
+  margin: 0 0 12px; 
+  font-size: 18px;
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+  color: #60a5fa;
+}
+
+.action-grid { 
+  display: grid; 
+  grid-template-columns: 1fr; 
+  gap: 8px; 
+}
+
+.action-btn {
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.8));
+  border: 1px solid rgba(100, 150, 255, 0.15);
+  border-radius: 10px; 
+  cursor: pointer; 
+  transition: all 0.2s;
+  font-size: 13px; 
+  font-weight: 600;
+}
+
+.action-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(30, 41, 59, 0.8));
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.action-btn:disabled { 
+  opacity: 0.4; 
+  cursor: not-allowed; 
+}
+
+.action-cost { 
+  font-size: 11px; 
+  color: #94a3b8; 
+  display: flex; 
+  gap: 8px; 
+}
+
+/* Контролы массового найма */
+.batch-controls {
+  display: flex; 
+  gap: 6px; 
+  margin-top: 8px;
+  padding-top: 8px; 
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.batch-btn {
+  flex: 1; 
+  padding: 6px 10px; 
+  font-size: 12px;
+  background: rgba(59, 130, 246, 0.2);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.batch-btn.active {
+  background: rgba(59, 130, 246, 0.5);
+  border-color: rgba(59, 130, 246, 0.8);
+}
+
+/* === ПАНЕЛЬ ГЕРОЯ === */
+#heroPanel {
+  position: absolute; 
+  left: 16px; 
+  bottom: 230px;
+  width: 220px; 
+  padding: 14px; 
+  display: none;
+  animation: slideIn 0.3s ease-out;
+}
+
+#heroPanel h3 {
+  margin: 0 0 10px; 
+  font-size: 16px;
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+  color: #fbbf24;
+}
+
+.hero-stat { 
+  display: flex; 
+  justify-content: space-between; 
+  font-size: 12px; 
+  margin: 3px 0; 
+}
+
+.hero-stat-label { 
+  color: #94a3b8; 
+}
+
+.hero-stat-value { 
+  color: #60a5fa; 
+  font-weight: 700; 
+}
+
+.hero-bar { 
+  height: 4px; 
+  background: rgba(0,0,0,0.3); 
+  border-radius: 2px; 
+  margin: 2px 0 8px; 
+  overflow: hidden; 
+}
+
+.hero-bar-fill { 
+  height: 100%; 
+  border-radius: 2px; 
+  transition: width 0.3s; 
+}
+
+.hero-xp-bar { 
+  background: #fbbf24; 
+}
+
+.hero-hp-bar { 
+  background: #ef4444; 
+}
+
+.hero-mp-bar { 
+  background: #3b82f6; 
+}
+
+.skill-bar {
+  display: flex; 
+  gap: 6px; 
+  margin-top: 8px;
+  padding-top: 8px; 
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.skill-slot {
+  width: 36px; 
+  height: 36px;
+  background: rgba(0,0,0,0.3);
+  border: 2px solid rgba(100,150,255,0.3);
+  border-radius: 8px;
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  font-size: 18px; 
+  cursor: pointer; 
+  position: relative;
+  transition: all 0.2s;
+}
+
+.skill-slot:hover { 
+  border-color: rgba(59,130,246,0.7); 
+  background: rgba(59,130,246,0.2); 
+}
+
+.skill-slot .cd-overlay {
+  position: absolute; 
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  border-radius: 6px;
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  font-size: 10px; 
+  color: #fff; 
+  font-weight: 700;
+}
+
+/* === МИНИКАРТА === */
+#minimap {
+  position: absolute; 
+  left: 16px; 
+  bottom: 16px;
+  width: 200px; 
+  height: 200px;
+  border: 2px solid rgba(100, 150, 255, 0.3);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  pointer-events: auto; 
+  cursor: crosshair;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* === ПАНЕЛЬ ПОМОЩИ === */
+#help {
+  position: absolute; 
+  left: 16px; 
+  top: 80px;
+  padding: 14px 16px; 
+  font-size: 12px; 
+  line-height: 1.6;
+  max-width: 280px; 
+  opacity: 0.95;
+}
+
+#help h4 { 
+  margin: 0 0 8px; 
+  color: #60a5fa; 
+  font-size: 14px; 
+}
+
+#help ul { 
+  list-style: none; 
+  padding: 0; 
+}
+
+#help li { 
+  margin: 4px 0; 
+  padding-left: 16px; 
+  position: relative; 
+}
+
+#help li::before { 
+  content: '▸'; 
+  position: absolute; 
+  left: 0; 
+  color: #3b82f6; 
+}
+
+/* === РАМКА ВЫДЕЛЕНИЯ === */
+#selbox {
+  position: absolute; 
+  border: 2px solid #22c55e;
+  background: rgba(34, 197, 94, 0.15);
+  display: none; 
+  pointer-events: none; 
+  z-index: 20;
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+}
+
+/* === СООБЩЕНИЯ === */
+#msg {
+  position: absolute; 
+  top: 80px; 
+  left: 50%; 
+  transform: translateX(-50%);
+  padding: 12px 24px; 
+  display: none;
+  font-weight: 700; 
+  font-size: 16px; 
+  text-align: center;
+  max-width: 90vw;
+  animation: fadeInDown 0.3s ease-out;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* === ПРЕВЬЮ СТЕНЫ === */
+#wallPreview {
+  position: absolute; 
+  left: 50%; 
+  bottom: 16px; 
+  transform: translateX(-50%);
+  padding: 10px 20px; 
+  display: none;
+  font-size: 13px; 
+  font-weight: 600;
+  color: #fbbf24;
+}
+
+/* === ЭКРАН ОКОНЧАНИЯ ИГРЫ === */
+#gameover {
+  position: absolute; 
+  inset: 0; 
+  display: none;
+  align-items: center; 
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.8);
+  pointer-events: auto; 
+  z-index: 50;
+  backdrop-filter: blur(8px);
+}
+
+#gameover .panel { 
+  padding: 40px 50px; 
+  text-align: center; 
+  max-width: 500px; 
+}
+
+#gameover h2 {
+  margin: 0 0 16px; 
+  font-size: 42px;
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+#gameover p { 
+  margin: 0 0 24px; 
+  font-size: 18px; 
+  opacity: 0.9; 
+  line-height: 1.6; 
+}
+
+/* === ВСПЛЫВАЮЩИЙ ТЕКСТ === */
+.floating-text {
+  position: absolute; 
+  pointer-events: none;
+  font-weight: 800; 
+  font-size: 14px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  z-index: 15;
+  animation: floatUp 1.2s ease-out forwards;
+}
+
+/* === АНИМАЦИИ === */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translate(-50%, -20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-40px); }
+}
+
+/* === СКРОЛЛБАР === */
+::-webkit-scrollbar { 
+  width: 8px; 
+}
+
+::-webkit-scrollbar-track { 
+  background: rgba(0, 0, 0, 0.2); 
+  border-radius: 4px; 
+}
+
+::-webkit-scrollbar-thumb { 
+  background: rgba(59, 130, 246, 0.5); 
+  border-radius: 4px; 
+}
+
+::-webkit-scrollbar-thumb:hover { 
+  background: rgba(59, 130, 246, 0.7); 
+}
